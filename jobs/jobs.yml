@@ -1,0 +1,76 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/dbt-labs/dbt-jobs-as-code/main/src/dbt_jobs_as_code/schemas/load_job_schema.json
+
+jobs:
+  import_1:
+    linked_id: 1094456
+    account_id: 51798
+    project_id: 562241
+    environment_id: 468637
+    dbt_version:
+    name: AdHoc
+    settings:
+      threads: 4
+      target_name: default
+    execution:
+      timeout_seconds: 0
+    deferring_job_definition_id:
+    deferring_environment_id:
+    self_deferring: false
+    run_generate_sources: false
+    run_lint: false
+    errors_on_lint_failure: true
+    execute_steps:
+      - dbt build --generate-info-schema
+    generate_docs: false
+    schedule:
+      cron: 9 */12 * * 0,1,2,3,4,5,6
+    triggers:
+      github_webhook: false
+      git_provider_webhook: false
+      schedule: false
+      on_merge: false
+    description: ''
+    run_compare_changes: false
+    compare_changes_flags: --select state:modified
+    job_type: other
+    cost_optimization_features: []
+    triggers_on_draft_pr: false
+    job_completion_trigger_condition:
+    custom_environment_variables: []
+  import_2:
+    linked_id: 1138026
+    account_id: 51798
+    project_id: 562241
+    environment_id: 487348
+    dbt_version:
+    name: UAT - build
+    settings:
+      threads: 4
+      target_name: default
+    execution:
+      timeout_seconds: 0
+    deferring_job_definition_id:
+    deferring_environment_id:
+    self_deferring: false
+    run_generate_sources: false
+    run_lint: false
+    errors_on_lint_failure: true
+    execute_steps:
+      - dbt build
+    generate_docs: false
+    schedule:
+      cron: 9 */12 * * 0,1,2,3,4,5,6
+    triggers:
+      github_webhook: false
+      git_provider_webhook: false
+      schedule: false
+      on_merge: false
+    description: ''
+    run_compare_changes: false
+    compare_changes_flags: --select state:modified
+    job_type: other
+    cost_optimization_features:
+      - inherit_environment
+    triggers_on_draft_pr: false
+    job_completion_trigger_condition:
+    custom_environment_variables: []
